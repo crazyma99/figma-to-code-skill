@@ -1,0 +1,21 @@
+name: figma-to-code
+description: "将 Figma 设计数据转换为前端代码 (HTML/CSS/React/Vue) - Phase 1 MVP"
+version: "1.0.0"
+author: "亏贼马的强壮大龙虾 🦞"
+metadata:
+  openclaw:
+    emoji: "⚡"
+    requires:
+      config: []
+    primaryEnv: ""
+  dependencies:
+    python: ">=3.10"
+    packages:
+      - jinja2>=3.1.0
+      - pydantic>=2.0.0
+  supported_formats:
+    - html
+    - css
+    - react (Phase 2)
+    - vue (Phase 2)
+    - tailwind (Phase 3)

@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Figma Design Data Input Schema",
+  "description": "Input schema for figma-to-code-skill, compatible with figma-mcp-skill output",
+  "type": "object",
+  "required": ["structure"],
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "Data source identifier",
+      "default": "figma-mcp"
+    },
+    "url": {
+      "type": "string",
+      "description": "Original Figma URL"
+    },
+    "file_id": {
+      "type": "string",
+      "description": "Figma file ID"
+    },
+    "node_id": {
+      "type": "string",
+      "description": "Figma node ID"
+    },
+    "structure": {
+      "$ref": "#/definitions/NodeStructure"
+    },
+    "colors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ColorInfo"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/EffectInfo"
+      }
+    },
+    "spacing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SpacingInfo"
+      }
+    },
+    "opacities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/OpacityInfo"
+      }
+    }
+  },
+  "definitions": {
+    "NodeStructure": {
+      "type": "object",
+      "required": ["name", "type", "id"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["FRAME", "GROUP", "COMPONENT", "INSTANCE", "RECTANGLE", "TEXT", "ELLIPSE", "VECTOR", "LINE"] },
+        "id": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "cornerRadius": { "type": "number" },
+        "fills": { "type": "array" },
+        "strokes": { "type": "array" },
+        "effects": { "type": "array" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/NodeStructure" }
+        }
+      }
+    },
+    "ColorInfo": {
+      "type": "object",
+      "required": ["hex", "node", "role"],
+      "properties": {
+        "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "rgba": { "type": "string" },
+        "node": { "type": "string" },
+        "type": { "type": "string" },
+        "path": { "type": "string" },
+        "role": { "type": "string", "enum": ["fill", "stroke", "background"] }
+      }
+    },
+    "EffectInfo": {
+      "type": "object",
+      "required": ["node", "type"],
+      "properties": {
+        "node": { "type": "string" },
+        "type": { "type": "string", "enum": ["DROP_SHADOW", "INNER_SHADOW", "LAYER_BLUR", "BACKGROUND_BLUR"] },
+        "path": { "type": "string" },
+        "color": { "type": "string" },
+        "hex": { "type": "string" },
+        "offset_x": { "type": "number" },
+        "offset_y": { "type": "number" },
+        "radius": { "type": "number" },
+        "spread": { "type": "number" }
+      }
+    },
+    "SpacingInfo": {
+      "type": "object",
+      "required": ["node"],
+      "properties": {
+        "node": { "type": "string" },
+        "type": { "type": "string" },
+        "path": { "type": "string" },
+        "gap": { "type": "number" },
+        "padding": {
+          "type": "object",
+          "properties": {
+            "top": { "type": "number" },
+            "right": { "type": "number" },
+            "bottom": { "type": "number" },
+            "left": { "type": "number" }
+          }
+        },
+        "layoutMode": { "type": "string", "enum": ["HORIZONTAL", "VERTICAL", "NONE"] },
+        "primaryAxisAlign": { "type": "string" },
+        "counterAxisAlign": { "type": "string" }
+      }
+    },
+    "OpacityInfo": {
+      "type": "object",
+      "required": ["node", "opacity"],
+      "properties": {
+        "node": { "type": "string" },
+        "type": { "type": "string" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "percent": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Figma-to-Code Output Schema",
+  "description": "Output schema for generated code",
+  "type": "object",
+  "required": ["status", "format", "code"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["success", "error", "warning"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["html", "react", "vue", "tailwind"]
+    },
+    "target": {
+      "type": "string",
+      "description": "Suggested output file path"
+    },
+    "code": {
+      "type": "object",
+      "required": ["component"],
+      "properties": {
+        "component": {
+          "type": "string",
+          "description": "Main component code (HTML or JSX or Vue SFC)"
+        },
+        "styles": {
+          "type": "string",
+          "description": "CSS styles (if separate)"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "componentName": { "type": "string" },
+            "props": { "type": "array", "items": { "type": "string" } },
+            "dependencies": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "properties": {
+        "html": { "type": "string" },
+        "css": { "type": "string" }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "lines_of_code": { "type": "integer" },
+        "components_count": { "type": "integer" },
+        "css_rules_count": { "type": "integer" }
+      }
+    }
+  }
+}
